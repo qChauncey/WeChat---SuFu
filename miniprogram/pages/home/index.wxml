@@ -1,0 +1,30 @@
+<view class="page">
+  <block wx:if="{{goals.length}}">
+    <swiper class="goal-swiper" circular="{{false}}" current="{{currentIndex}}" bindchange="onSwiperChange">
+      <block wx:for="{{goals}}" wx:key="_id">
+        <swiper-item>
+          <view class="card goal-card">
+            <view class="goal-header">{{item.goalName}} · 第 {{item.streak}} 天</view>
+            <button class="checkin-btn {{item.completedToday ? 'done' : ''}}" bindtap="onCheckin" data-goalid="{{item._id}}" data-category="{{item.goalCategory}}">
+              {{item.completedToday ? '今日已完成' : '点击打卡'}}
+            </button>
+            <view wx:if="{{item.feedback}}" class="feedback">{{item.feedback}}</view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </block>
+  <block wx:else>
+    <view class="card empty-state">
+      <view class="goal-header">还没有激活目标</view>
+      <navigator class="primary-btn create-btn" url="/pages/onboarding/index">去创建第一个目标</navigator>
+    </view>
+  </block>
+
+  <view class="card journal-card">
+    <view class="journal-title">今日时空总结（可选）</view>
+    <textarea placeholder="记录今天的执行细节与心情..." maxlength="500" bindinput="onJournalInput" value="{{journalText}}" />
+    <button class="primary-btn" bindtap="onSendJournal" loading="{{journalLoading}}">发送给未来</button>
+    <view wx:if="{{deepResponse}}" class="deep-response">{{deepResponse}}</view>
+  </view>
+</view>

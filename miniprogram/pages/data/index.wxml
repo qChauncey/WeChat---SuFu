@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="card">
+    <view class="title">目标切换</view>
+    <scroll-view scroll-x class="goal-tabs" enable-flex>
+      <block wx:for="{{goals}}" wx:key="_id">
+        <view
+          class="goal-tab {{currentGoalId===item._id ? 'active' : ''}}"
+          data-goalid="{{item._id}}"
+          bindtap="onSwitchGoal"
+        >
+          {{item.goalName}}
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <view class="card">
+    <view class="title">因果热力图</view>
+    <view class="heatmap">
+      <block wx:for="{{heatmapRows}}" wx:key="rowIndex" wx:for-item="row">
+        <view class="row">
+          <block wx:for="{{row}}" wx:key="date">
+            <view
+              class="cell {{item.state}}"
+              data-date="{{item.date}}"
+              bindtap="onTapCell"
+            ></view>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view wx:if="{{hoverText}}" class="hover">{{hoverText}}</view>
+  </view>
+
+  <view class="card metrics">
+    <view class="metric-item">
+      <view class="metric-num">{{metrics.streak}}</view>
+      <view class="metric-label">当前连击</view>
+    </view>
+    <view class="metric-item">
+      <view class="metric-num">{{metrics.best}}</view>
+      <view class="metric-label">最高连击</view>
+    </view>
+    <view class="metric-item">
+      <view class="metric-num">{{metrics.rate}}</view>
+      <view class="metric-label">稳定率</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">信箱归档</view>
+    <block wx:if="{{archives.length===0}}">
+      <view class="empty">暂无包含深度日记与回信的记录</view>
+    </block>
+    <block wx:for="{{archives}}" wx:key="_id">
+      <view class="archive-item" data-id="{{item._id}}" bindtap="toggleArchive">
+        <view class="archive-date">{{item.date}}</view>
+        <view class="archive-preview">{{item.preview}}</view>
+        <view wx:if="{{item.expanded}}" class="archive-full">
+          <text>[用户]\n{{item.userContent}}\n\n[未来回信]\n{{item.aiResponse}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

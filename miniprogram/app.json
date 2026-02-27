@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/onboarding/index",
+    "pages/profile/index",
+    "pages/data/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "支援未来",
+    "navigationBarBackgroundColor": "#10131A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B0F14",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

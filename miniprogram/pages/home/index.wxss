@@ -1,0 +1,30 @@
+.page { padding-bottom: 40rpx; }
+.goal-swiper { height: 70vh; }
+.goal-card { height: calc(70vh - 48rpx); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.goal-header { font-size: 34rpx; font-weight: 600; margin-bottom: 40rpx; }
+.checkin-btn {
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 999rpx;
+  border: 4rpx solid #6d7cff;
+  background: transparent;
+  color: #c7d2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.checkin-btn.done { background: #6d7cff; color: #fff; }
+.feedback { margin-top: 24rpx; color: #86efac; }
+.empty-state { margin: 24rpx; text-align: center; }
+.create-btn { display: inline-block; padding: 16rpx 32rpx; }
+.journal-title { font-size: 30rpx; margin-bottom: 16rpx; }
+textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: #0f1520;
+  border: 1rpx solid #273245;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+.deep-response { margin-top: 16rpx; line-height: 1.8; color: #bfdbfe; white-space: pre-wrap; }

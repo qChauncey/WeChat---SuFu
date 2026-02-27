@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="card">
+    <view class="title">目标管理</view>
+    <block wx:for="{{goals}}" wx:key="_id">
+      <view class="goal-row">
+        <view>{{item.goalName}}（{{item.status}}）</view>
+        <button size="mini" data-goalid="{{item._id}}" bindtap="onArchive">归档</button>
+      </view>
+    </block>
+    <navigator url="/pages/onboarding/index" class="primary-btn add-btn">新增目标</navigator>
+  </view>
+
+  <view class="card">
+    <view class="title">数据与归档</view>
+    <navigator url="/pages/data/index" class="primary-btn add-btn">打开因果图谱</navigator>
+  </view>
+
+  <view class="card">
+    <view class="title">数据导出</view>
+    <button bindtap="onExport">复制日记与回信</button>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+page {
+  background: #0b0f14;
+  color: #e5e7eb;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+
+.card {
+  background: #131923;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 24rpx;
+  border: 1rpx solid #202a39;
+}
+
+.primary-btn {
+  background: #6d7cff;
+  color: #fff;
+  border-radius: 999rpx;
+}

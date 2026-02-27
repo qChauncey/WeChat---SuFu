@@ -1,0 +1,4 @@
+.page { padding: 16rpx; }
+.title { font-size: 32rpx; margin-bottom: 16rpx; }
+.goal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.add-btn { margin-top: 12rpx; text-align: center; padding: 14rpx 0; }

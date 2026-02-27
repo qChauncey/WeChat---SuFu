@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="card">
+    <view class="title">初始构建</view>
+    <input class="input" placeholder="目标名称（如：减重20斤）" bindinput="onGoalNameInput" />
+
+    <view class="label">目标类别</view>
+    <radio-group bindchange="onCategoryChange">
+      <label class="row"><radio value="addition" checked="{{goalCategory==='addition'}}" />习惯养成</label>
+      <label class="row"><radio value="subtraction" checked="{{goalCategory==='subtraction'}}" />戒断剥离</label>
+      <label class="row"><radio value="project" checked="{{goalCategory==='project'}}" />长线工程</label>
+    </radio-group>
+
+    <picker mode="selector" range="{{durations}}" bindchange="onDurationChange">
+      <view class="picker">预计周期：{{duration}}</view>
+    </picker>
+
+    <button class="primary-btn" bindtap="submitGoal" loading="{{loading}}">建立连接</button>
+    <view wx:if="{{welcomeText}}" class="welcome">{{welcomeText}}</view>
+  </view>
+</view>
